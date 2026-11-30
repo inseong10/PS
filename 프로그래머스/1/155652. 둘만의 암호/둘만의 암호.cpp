@@ -1,25 +1,27 @@
 #include <string>
+#include <vector>
+#include <iostream>
 
 using namespace std;
 
+int alphabet[26];
 string solution(string s, string skip, int index) {
-    bool skipped[26] = {};
-
-    for (char ch : skip) {
-        skipped[ch - 'a'] = true;
+    string answer = "";
+    
+    for(int i=0; i<skip.size(); ++i){
+        int idx = skip[i] - 'a';
+        alphabet[idx] = 1;
     }
-
-    for (char& ch : s) {
-        int remaining = index;
-
-        while (remaining > 0) {
-            ch = (ch == 'z') ? 'a' : ch + 1;
-
-            if (!skipped[ch - 'a']) {
-                --remaining;
-            }
+    
+    for(int i=0; i<s.size(); ++i){
+        int next = s[i] - 'a';
+        for(int step=0; step<index; ++step){
+            next = (next + 1) % 26;
+            while(alphabet[next])
+                next = (next + 1) % 26;
         }
+        s[i] = next + 'a';
     }
-
+    
     return s;
 }
