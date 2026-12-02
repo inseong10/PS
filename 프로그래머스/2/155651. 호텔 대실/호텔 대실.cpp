@@ -16,11 +16,17 @@ int solution(vector<vector<string>> book_time) {
         int start = sH*60 + sM;
         int end = eH *60 + eM;
         
-        for(int i=start; i<end+10; ++i){
-            time[i]++;
-            if(answer < time[i])    answer = time[i];
-        }
+        time[start]++;
+        time[end+10]--;
+        
     }
+    
+    int sum = 0;
+    for(auto change : time){
+        sum += change;
+        if(answer < sum)    answer = sum;
+    }
+
     
     return answer;
 }
