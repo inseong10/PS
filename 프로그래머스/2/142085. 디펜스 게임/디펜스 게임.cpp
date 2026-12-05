@@ -5,7 +5,6 @@
 using namespace std;
 
 int solution(int n, int k, vector<int> enemy) {
-    int answer = 0;
     priority_queue<int> store;
     
     for(int i=0; i<enemy.size(); ++i){
@@ -18,9 +17,8 @@ int solution(int n, int k, vector<int> enemy) {
             store.pop();
             k--;
         }
-        answer = i+1;
     }
     
     
-    return answer;
+    return enemy.size();
 }
