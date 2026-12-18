@@ -17,7 +17,6 @@ int solution(int storey) {
             answer += 10-val;
             storey += 10;
         }
-        
         storey /= 10;
         
     }
